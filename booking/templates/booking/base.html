@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}Barbershop{% endblock %}</title>
+
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'booking/css/site.css' %}">
+</head>
+<body>
+  <div class="hero">
+    <div class="hero__overlay"></div>
+
+    {% load static %}
+<link rel="stylesheet" href="{% static 'booking/css/site.css' %}">
+
+<input id="navToggle" class="navToggle" type="checkbox">
+
+<header class="topbar">
+  <div class="topbar__left">
+    <label class="burger" for="navToggle" aria-label="Меню">☰</label>
+    <a class="phone" href="tel:+996707700000">+996 706 398268</a>
+  </div>
+
+  <div class="topbar__right">
+    <div class="hours">10:00 – 19:00<br><span>7/7</span></div>
+    <div class="avatar">РУ</div>
+  </div>
+</header>
+
+<div class="navOverlay">
+  <label class="navClose" for="navToggle">✕</label>
+  <nav class="navMenu">
+    <a href="/#home" onclick="document.getElementById('navToggle').checked=false">Главная</a>
+    <a href="/#services" onclick="document.getElementById('navToggle').checked=false">Услуги и цены</a>
+    <a href="/#masters" onclick="document.getElementById('navToggle').checked=false">Мастера</a>
+    <a href="/#booking" onclick="document.getElementById('navToggle').checked=false">Запись</a>
+    <a href="/#contacts" onclick="document.getElementById('navToggle').checked=false">Контакты</a>
+    <a href="/my/" onclick="document.getElementById('navToggle').checked=false">Мои записи</a>
+  </nav>
+</div>
+
+    <main class="content">
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+      <a class="link" href="/my/">Мои записи</a>
+      <a class="link" href="/report/">Отчёт</a>
+      <a class="link" href="/admin/">Админка</a>
+    </footer>
+  </div>
+</body>
+</html>

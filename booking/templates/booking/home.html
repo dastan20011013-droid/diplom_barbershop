@@ -1,0 +1,77 @@
+{% extends "booking/base.html" %}
+{% block title %}Барбершоп{% endblock %}
+
+{% block content %}
+<section id="home">
+  <div class="brand">
+    <div class="brand__logo">Mr. Nice</div>
+    <div class="brand__subtitle">BARBER SHOP • BISHKEK</div>
+  </div>
+
+  <div class="headline">Онлайн-запись, услуги и мастера — на одной странице</div>
+  <a class="btn btn--gold" href="#booking">ЗАПИСАТЬСЯ</a>
+</section>
+
+<div class="card" id="services" style="margin-top:28px;">
+  <h2 style="margin:0 0 10px;">Услуги и цены</h2>
+  <div style="color:rgba(255,255,255,.7); margin-bottom:12px;">Актуальный прайс можно менять в админке</div>
+
+  <table border="0" cellpadding="8" cellspacing="0" style="width:100%; border-collapse:collapse;">
+    <tr style="color:rgba(255,255,255,.7); border-bottom:1px solid rgba(255,255,255,.15);">
+      <th align="left">Услуга</th>
+      <th align="right">Мин</th>
+      <th align="right">Сом</th>
+    </tr>
+    {% for s in services %}
+    <tr style="border-bottom:1px solid rgba(255,255,255,.08);">
+      <td>{{ s.name }}</td>
+      <td align="right">{{ s.duration_minutes }}</td>
+      <td align="right">{{ s.price }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+
+<div class="card" id="masters" style="margin-top:18px;">
+  <h2 style="margin:0 0 10px;">Мастера</h2>
+
+  <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:12px;">
+    {% for m in masters %}
+      <div style="border:1px solid rgba(255,255,255,.12); border-radius:14px; padding:12px;">
+        <div style="font-weight:800;">{{ m.full_name }}</div>
+        <div style="color:rgba(255,255,255,.7); font-size:13px;">барбер</div>
+      </div>
+    {% endfor %}
+  </div>
+
+  <div style="color:rgba(255,255,255,.6); font-size:13px; margin-top:10px;">
+    (Фото мастеров можно добавить позже — сейчас в дипломе достаточно списка)
+  </div>
+</div>
+
+<div class="card" id="booking" style="margin-top:18px;">
+  <h2 style="margin:0 0 10px;">Онлайн-запись</h2>
+  <div style="color:rgba(255,255,255,.7); margin-bottom:12px;">
+    Нажмите “Перейти к записи” — откроется форма выбора времени.
+  </div>
+  <a class="btn btn--gold" href="/book/">Перейти к записи</a>
+</div>
+
+<div class="card" id="contacts" style="margin-top:18px;">
+  <h2 style="margin:0 0 10px;">Контакты</h2>
+
+  <p><b>Телефон:</b> <a class="link" href="tel:+996996706398268">+996 706 398268</a></p>
+
+  <p><b>WhatsApp:</b>
+    <a class="link" href="https://wa.me/996706398268" target="_blank">написать</a>
+  </p>
+
+  <p><b>Instagram:</b>
+    <a class="link" href="https://instagram.com/" target="_blank">dastan110011</a>
+  </p>
+
+  <p style="color:rgba(255,255,255,.6); font-size:13px;">
+    Адрес можно добавить сюда (Бишкек, улица Ажибек Баатыра , дом 6)
+  </p>
+</div>
+{% endblock %}

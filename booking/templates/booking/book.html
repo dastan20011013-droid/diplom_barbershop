@@ -1,0 +1,85 @@
+{% extends "booking/base.html" %}
+{% block title %}Запись — Mr. Nice{% endblock %}
+
+{% block content %}
+  <div class="brand">
+    <div class="brand__logo">Запись</div>
+    <div class="brand__subtitle">выберите мастера, услугу и время</div>
+  </div>
+
+  <div class="card">
+    {% if error %}
+      <div class="error"><b>{{ error }}</b></div>
+    {% endif %}
+
+    <form method="post">
+      {% csrf_token %}
+
+      <div class="field">
+        <label class="label">Имя</label>
+        <input class="input" name="client_name" required value="{{ form.client_name|default:'' }}" placeholder="Например: Влад">
+      </div>
+
+      <div class="field">
+        <label class="label">Телефон</label>
+        <input class="input" name="client_phone" required value="{{ form.client_phone|default:'' }}" placeholder="+996...">
+      </div>
+
+      <div class="field">
+        <label class="label">Услуга</label>
+        <select class="select" name="service_id" required>
+          <option value="">— выберите —</option>
+          {% for s in services %}
+            <option value="{{ s.id }}" {% if form.service_id == s.id|stringformat:"s" %}selected{% endif %}>
+              {{ s.name }} • {{ s.duration_minutes }} мин • {{ s.price }} сом
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="field">
+        <label class="label">Мастер</label>
+        <select class="select" name="master_id" required>
+          <option value="">— выберите —</option>
+          {% for m in masters %}
+            <option value="{{ m.id }}" {% if form.master_id == m.id|stringformat:"s" %}selected{% endif %}>
+              {{ m.full_name }}
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="field">
+        <label class="label">Дата</label>
+        <input class="input" type="date" name="day" required value="{{ form.day|default:'' }}" min="{{ today }}">
+      </div>
+
+      <div class="actions">
+        <button class="btn" type="submit" name="action" value="show_slots">Показать свободное время</button>
+        <a class="btn" href="/">На главную</a>
+      </div>
+
+      {% if slots %}
+        <hr style="border:0; border-top:1px solid rgba(255,255,255,.15); margin:16px 0;">
+
+        <div class="field">
+          <label class="label">Свободное время (шаг 30 минут)</label>
+          <select class="select" name="slot" required>
+            <option value="" {% if not form.slot %}selected{% endif %}>— выберите время —</option>
+            {% for dt in slots %}
+              {% with v=dt|date:'Y-m-d\\TH:i' %}
+                <option value="{{ v }}" {% if form.slot == v %}selected{% endif %}>
+                  {{ dt|date:"H:i" }}
+                </option>
+              {% endwith %}
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn--gold" type="submit" name="action" value="create">Записаться</button>
+        </div>
+      {% endif %}
+    </form>
+  </div>
+{% endblock %}

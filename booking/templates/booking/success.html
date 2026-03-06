@@ -1,0 +1,28 @@
+{% extends "booking/base.html" %}
+{% block title %}Запись создана — Mr. Nice{% endblock %}
+
+{% block content %}
+  <div class="brand">
+    <div class="brand__logo">Запись создана ✅</div>
+    <div class="brand__subtitle">сохраните номер записи</div>
+  </div>
+
+  <div class="card">
+    <p><b>Клиент:</b> {{ client_name }}</p>
+    <p><b>Услуга:</b> {{ service.name }} ({{ service.duration_minutes }} мин)</p>
+    <p><b>Мастер:</b> {{ master.full_name }}</p>
+
+    <p style="margin-top:14px;">
+      <b>Время начала:</b> {{ start_at|date:"d.m.Y H:i" }}<br>
+      <small style="color:rgba(255,255,255,.7);">Окончание: {{ end_at|date:"H:i" }}</small>
+    </p>
+
+    <p style="margin-top:14px;"><b>Номер записи:</b> {{ appointment_id }}</p>
+
+    <div class="actions">
+      <a class="btn btn--gold" href="/book/">Создать ещё</a>
+      <a class="btn" href="/my/">Мои записи</a>
+      <a class="btn" href="/">На главную</a>
+    </div>
+  </div>
+{% endblock %}
